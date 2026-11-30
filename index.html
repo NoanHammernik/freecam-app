@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeCam – Support</title>
+<meta name="description" content="FreeCam: native iPhone-App für den selbst gehosteten Frigate NVR. Support und Hilfe.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.png">
+</head>
+<body>
+<main>
+<header>
+  <img src="icon.png" alt="">
+  <div>
+    <h1>FreeCam</h1>
+    <div class="muted">Native iPhone-App für Frigate NVR</div>
+  </div>
+</header>
+
+<p>FreeCam verbindet dein iPhone direkt mit deinem selbst gehosteten <a href="https://frigate.video">Frigate</a>-Videoüberwachungssystem:
+Live-Kameras, eine präzise Zeitleiste für Aufnahmen, Ereignisse mit Filtern und Downloads direkt in die Fotomediathek.
+Ohne Cloud, ohne Konto, ohne Tracking.</p>
+
+<div class="card">
+  <strong>Support &amp; Kontakt</strong><br>
+  Fragen, Probleme oder Wünsche? Eröffne ein Ticket:
+  <a href="https://github.com/NoanHammernik/freecam-app/issues">github.com/NoanHammernik/freecam-app/issues</a>
+</div>
+
+<h2>Voraussetzungen</h2>
+<ul>
+  <li>iPhone mit iOS 17 oder neuer</li>
+  <li>Ein eigener Frigate-Server ab Version 0.12 (volle Funktion ab 0.14)</li>
+  <li>Zugriff auf den Server im Heimnetz oder von unterwegs, z. B. per <a href="https://tailscale.com">Tailscale</a> oder HTTPS</li>
+</ul>
+<p>Ohne Server kannst du alle Funktionen mit <strong>„Demo ausprobieren“</strong> auf dem Startbildschirm testen – mit simulierten Kameras direkt in der App.</p>
+
+<h2>Einrichtung</h2>
+<ol>
+  <li>App öffnen und <strong>„Server hinzufügen“</strong> tippen.</li>
+  <li>Adresse eintragen, z. B. <code>https://frigate.example.com</code> oder <code>https://nvr.tailnet.ts.net</code>, und ggf. den Port (8971 ist Frigates Port mit Anmeldung).</li>
+  <li>Methode „Frigate-Anmeldung“ wählen und Benutzername und Passwort eines Frigate-Benutzers eingeben (Rolle „viewer“ genügt).</li>
+  <li>Bei Frigates selbstsigniertem Zertifikat „Selbstsigniertes Zertifikat erlauben“ einschalten.</li>
+  <li>„Verbindung testen“ und „Sichern“.</li>
+</ol>
+
+<h2>Häufige Fragen</h2>
+<h3>Die Verbindung klappt nicht.</h3>
+<p>Prüfe Adresse und Port im Safari des iPhones. Von unterwegs muss der Server per VPN (z. B. Tailscale) oder über HTTPS erreichbar sein.
+Unverschlüsseltes HTTP ist nur im lokalen Netz und für Tailscale-Adressen erlaubt.</p>
+<h3>Das Live-Bild ruckelt oder ist nur ein Standbild.</h3>
+<p>Ist in Frigate go2rtc eingerichtet, nutzt FreeCam einen flüssigen Stream mit geringer Verzögerung. Ohne go2rtc wird Frigates MJPEG-Stream verwendet,
+und falls auch der nicht erreichbar ist, ein regelmäßig aktualisiertes Standbild.</p>
+<h3>Ein Video lässt sich nicht in Fotos sichern.</h3>
+<p>Erlaube FreeCam in den iOS-Einstellungen unter Datenschutz › Fotos das Hinzufügen von Fotos. HEVC-Aufnahmen werden automatisch kompatibel gemacht.</p>
+<h3>Wie bekomme ich Push-Mitteilungen?</h3>
+<p>Mitteilungen benötigen ein kleines, selbst gehostetes Push-Relay neben Frigate. Die Einrichtung ist in den Einstellungen der App beschrieben.</p>
+
+<nav>
+  <a href="datenschutz.html">Datenschutzerklärung</a>
+  <a href="https://github.com/NoanHammernik/freecam-app/issues">Support</a>
+</nav>
+<p class="muted" style="font-size:14px;margin-top:24px">FreeCam ist ein unabhängiges Projekt und steht in keiner Verbindung zu den Entwicklern von Frigate.</p>
+</main>
+</body>
+</html>
